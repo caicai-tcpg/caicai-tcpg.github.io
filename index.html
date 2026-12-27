@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>研数研习社 · 考研数学一/二/三真题库与解析</title>
+<meta name="description" content="研数研习社：考研数学一、数学二、数学三 2010—2027 年真题与模拟卷（含 2027 三科最新真题），支持整卷练习、题库筛选、专项练习、错题本与学习记录。">
+<meta name="theme-color" content="#eaf4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23207ae0'/%3E%3Cpath d='M14 44h36M18 24h28M18 34h20' stroke='%23eaf5ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/home">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34"><rect width="48" height="48" rx="13" fill="url(#lg)"/><path d="M12 32h24M15 18h18M15 25h12" stroke="#eaf5ff" stroke-width="4" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#3d9ef0"/><stop offset="1" stop-color="#1264c4"/></linearGradient></defs></svg>
+      </span>
+      <span class="brand-text"><strong>研数研习社</strong><small>考研数学一 / 二 / 三 · 2010—2027</small></span>
+    </a>
+    <div class="subject-switch" id="subject-switch" role="tablist" aria-label="选择科目">
+      <button type="button" role="tab" data-subject="math1">数一</button>
+      <button type="button" role="tab" data-subject="math2">数二</button>
+      <button type="button" role="tab" data-subject="math3">数三</button>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/papers" data-nav="papers">真题卷</a>
+      <a href="#/bank" data-nav="bank">题库</a>
+      <a href="#/practice" data-nav="practice">专项练习</a>
+      <a href="#/mistakes" data-nav="mistakes">错题本<i class="badge" id="mistake-badge" hidden>0</i></a>
+      <a href="#/records" data-nav="records">学习记录</a>
+    </nav>
+    <button type="button" class="today" id="today-btn" data-act="today-random" title="随机练 5 题">
+      <span>今日已练</span><b id="today-count">0</b>
+    </button>
+  </div>
+</header>
+<main id="app" class="app" tabindex="-1"></main>
+<footer class="foot">
+  <div class="foot-inner">
+    <p><strong>研数研习社</strong> · 考研数学一 / 二 / 三真题与模拟卷练习站，含 2027 年三科最新真题。</p>
+    <p>题目、答案与解析整理自公开学习资料（inyl537.xin 考研数学专区与公开真题解析），仅供个人备考练习；学习进度只保存在当前浏览器。</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
