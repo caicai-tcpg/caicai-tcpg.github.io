@@ -1087,7 +1087,7 @@
       var blob = new Blob([JSON.stringify({ app: 'yanshu-study', version: 1, exportedAt: new Date().toISOString(), wrong: S.wrong, done: S.done, log: S.log, sessions: S.sessions }, null, 1)], { type: 'application/json' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url; a.download = '研数研习社-学习记录.json';
+      a.href = url; a.download = '糖醋排骨数学-学习记录.json';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       toast('已导出学习记录');
