@@ -322,7 +322,8 @@
 
   function answerBlock(q, showImages) {
     var lbl = q.type === 'choice' ? '正确答案：' + q.answer : '参考答案';
-    var h = '<div class="answer-box"><h4>' + lbl + '</h4><div class="ans-main">' + (q.type === 'choice' ? '选 ' + q.answer : rich(q.answer)) + '</div>';
+    var ansText = q.type === 'choice' ? '选 ' + q.answer : (q.answer === '见解析' ? '见下方解析' : rich(q.answer));
+    var h = '<div class="answer-box"><h4>' + lbl + '</h4><div class="ans-main">' + ansText + '</div>';
     if (showImages !== false) h += qImages(q.answerImages);
     h += '</div>';
     return h;
@@ -712,15 +713,15 @@
       h += qBody(q, { revealed: false });
       if (a.revealed) {
         h += answerBlock(q);
+        h += explBlock(q);
         var judged = a.ok !== undefined;
         if (!judged) {
-          h += '<div class="self-judge"><span class="muted" style="align-self:center;font-size:13px">对照答案自评：</span>' +
+          h += '<div class="self-judge"><span class="muted" style="align-self:center;font-size:13px">对照解析自评：</span>' +
             '<button type="button" class="btn btn-sm btn-primary" data-act="judge" data-ok="1">我答对了</button>' +
             '<button type="button" class="btn btn-sm btn-danger" data-act="judge" data-ok="0">我答错了</button></div>';
         } else {
           h += '<div class="self-judge"><span class="chip ' + (a.ok ? 'ok' : 'bad') + '">' + (a.ok ? '已记为答对' : '已记为答错，已收入错题本') + '</span></div>';
         }
-        if (judged) h += explBlock(q);
       } else {
         h += '<div class="self-judge" style="margin-top:16px"><button type="button" class="btn btn-primary" data-act="reveal">查看答案</button>' +
           '<span class="muted" style="align-self:center;font-size:12.5px">先动笔算一算，再看答案</span></div>';
